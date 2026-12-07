@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="Typewriter composer">
+  <path d="M8 5.5h20a2.5 2.5 0 0 1 2.5 2.5v20a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 28V8A2.5 2.5 0 0 1 8 5.5Z" fill="#F3E4C6" stroke="#B08D5C" stroke-width="1.4"/>
+  <g fill="#4A3826">
+    <rect x="10.5" y="11" width="15" height="2.2" rx="1.1"/>
+    <rect x="10.5" y="15.9" width="15" height="2.2" rx="1.1"/>
+    <rect x="10.5" y="20.8" width="10" height="2.2" rx="1.1"/>
+  </g>
+  <rect x="22.4" y="20.6" width="2.6" height="7.4" rx="0.7" fill="#E0872E"/>
+</svg>

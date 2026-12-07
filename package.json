@@ -1,0 +1,47 @@
+{
+  "name": "dsh-typewriter",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Typewriter composer for the DeepSeek Harness Web UI: a 150° triangular fan of lamp light rising from the composer's bottom edge (apex at the lamp, widening upward, soft edges) that slides left and right with the caret, a monospaced slab face for the ink, an ink blot under each keystroke with an optional synthesised click on typing and on caret moves, and configurable light / surface / ink colours.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "typewriter",
+    "composer",
+    "input",
+    "theme",
+    "decoration"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,7 @@
+# dsh-typewriter — profile patch layer.
+# 插入一行插件。宿主半区是空 apply（只为让 Loader 认得这个包，
+# 并让 client-modules 扫描把 client.js 当成客户端模块去加载）；
+# 皮肤、落墨层、提示行、设置行全在浏览器半区。
+- insert:
+    - id: typewriter
+      name: 'dsh-typewriter'
