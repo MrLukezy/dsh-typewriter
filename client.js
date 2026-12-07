@@ -75,7 +75,7 @@ window.__ModuleLoader__.load({
 html[data-dsh-typewriter="lamp"]{
   --tw-lx:28%;                          /* 横向：光标位置，JS 写进来的兜底值 */
   --tw-light:#ffd79b;                   /* 光源颜色：暖黄（设置里可改） */
-  --tw-veil:rgba(30,21,9,.13);          /* 整块压暗：稍微暗一些，不是变黄 */
+  --tw-veil:rgba(26,18,7,.26);          /* 整块压暗：灯外要沉下去，扇形才显得亮 */
   --tw-caret:#b2651c;
   --tw-selection:rgba(214,160,70,.30);
 }
@@ -105,16 +105,16 @@ html[data-dsh-typewriter="lamp"] [data-composer-card]{
     /* 1 灯珠：贴底边的近白发光面，最小最亮 */
     radial-gradient(64px 28px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-l-white) 95%,transparent) 0%,color-mix(in srgb,var(--tw-l-hot) 45%,transparent) 55%,transparent 100%),
     /* 2 灯根热斑：贴着灯珠的一小团，别做成半圆 */
-    radial-gradient(120px 60px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-light) 34%,transparent) 0%,color-mix(in srgb,var(--tw-light) 20%,transparent) 50%,transparent 100%),
+    radial-gradient(120px 60px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-light) 44%,transparent) 0%,color-mix(in srgb,var(--tw-light) 26%,transparent) 50%,transparent 100%),
     /* 3 三角光扇：顶点在灯珠，往上张开到 ±75°（整扇 150°），两侧 18° 羽毛（软边，不是硬切） */
-    conic-gradient(from -75deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-light) 40%,transparent) 18deg,color-mix(in srgb,var(--tw-light) 40%,transparent) 132deg,transparent 150deg,transparent 360deg),
+    conic-gradient(from -75deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-light) 54%,transparent) 18deg,color-mix(in srgb,var(--tw-light) 54%,transparent) 132deg,transparent 150deg,transparent 360deg),
     linear-gradient(0deg,var(--tw-veil),var(--tw-veil));
 }
 html[data-dsh-typewriter="paper"]{
   /* 柔白那档：同一把光扇，只是更白、几乎不压暗。 */
   --tw-lx:42%;
   --tw-light:#fff3d8;
-  --tw-veil:rgba(24,20,12,.05);
+  --tw-veil:rgba(22,18,10,.15);
   --tw-caret:#a8701f;
   --tw-selection:rgba(200,170,90,.24);
 }
@@ -123,8 +123,8 @@ html[data-dsh-typewriter="paper"] [data-composer-card]{
   --tw-l-hot:color-mix(in srgb,var(--tw-light) 52%,#ffffff);
   --tw-surface:
     radial-gradient(60px 26px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-l-white) 88%,transparent) 0%,color-mix(in srgb,var(--tw-l-hot) 38%,transparent) 55%,transparent 100%),
-    radial-gradient(110px 56px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-light) 26%,transparent) 0%,color-mix(in srgb,var(--tw-light) 15%,transparent) 50%,transparent 100%),
-    conic-gradient(from -75deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-light) 31%,transparent) 18deg,color-mix(in srgb,var(--tw-light) 31%,transparent) 132deg,transparent 150deg,transparent 360deg),
+    radial-gradient(110px 56px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-light) 35%,transparent) 0%,color-mix(in srgb,var(--tw-light) 20%,transparent) 50%,transparent 100%),
+    conic-gradient(from -75deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-light) 42%,transparent) 18deg,color-mix(in srgb,var(--tw-light) 42%,transparent) 132deg,transparent 150deg,transparent 360deg),
     linear-gradient(0deg,var(--tw-veil),var(--tw-veil));
 }
 html[data-dsh-typewriter]{
