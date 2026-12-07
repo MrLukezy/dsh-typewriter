@@ -92,9 +92,9 @@ html[data-dsh-typewriter="lamp"]{
  * 六层，从上到下：
  *   1 灯珠：贴底边的过曝发光面，最亮最小
  *   2 灯根白斑：灯珠正上方那一团过曝（圆的，但很小，只当灯的眩光）
- *   3 白芯扇 ±45°  —— “中心白”就是它
- *   4 热扇   ±60°  —— 把白接到暖，避免交界硬边
- *   5 外扇   ±75°  —— 整把扇子 150°，决定三角形有多宽
+ *   3 白芯扇 ±42°  —— “中心白”就是它
+ *   4 热扇   ±64°  —— 把白接到暖，避免交界硬边
+ *   5 外扇   ±85°  —— 整把扇子 170°，决定三角形有多宽
  *   6 压暗：整块薄薄一层，垫在灯光下面（四角靠它沉回原色）
  * 3/4/5 共顶点，所以“中心白 → 外围暖 → 再往外淡出”是角度上的渐变，形状始终是三角；
  * 白芯不能用圆做：圆的底边比扇子宽，三角形会塌成一片
@@ -111,12 +111,12 @@ html[data-dsh-typewriter="lamp"] [data-composer-card]{
     radial-gradient(72px 30px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-l-white) 96%,transparent) 0%,color-mix(in srgb,var(--tw-l-hot) 50%,transparent) 55%,transparent 100%),
     /* 2 灯根白斑：灯珠正上方那一团过曝，压住“灯根最亮” */
     radial-gradient(150px 70px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-l-white) 52%,transparent) 0%,color-mix(in srgb,var(--tw-l-hot) 28%,transparent) 50%,transparent 100%),
-    /* 3 白芯扇：±45°，锥心那一竖条近白 —— “中心白”就是它 */
-    conic-gradient(from -45deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-l-white) 58%,transparent) 26deg,color-mix(in srgb,var(--tw-l-white) 58%,transparent) 64deg,transparent 90deg,transparent 360deg),
-    /* 4 热扇：±60°，白芯外面那圈过渡，暖白 */
-    conic-gradient(from -60deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-l-hot) 48%,transparent) 24deg,color-mix(in srgb,var(--tw-l-hot) 48%,transparent) 96deg,transparent 120deg,transparent 360deg),
-    /* 5 外扇：±75°（整扇 150°），最外那层，纯光源本色、最淡 */
-    conic-gradient(from -75deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-light) 42%,transparent) 18deg,color-mix(in srgb,var(--tw-light) 42%,transparent) 132deg,transparent 150deg,transparent 360deg),
+    /* 3 白芯扇：±42°，锥心那一竖条近白 —— “中心白”就是它 */
+    conic-gradient(from -42deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-l-white) 58%,transparent) 24deg,color-mix(in srgb,var(--tw-l-white) 58%,transparent) 60deg,transparent 84deg,transparent 360deg),
+    /* 4 热扇：±64°，白芯外面那圈过渡，暖白 */
+    conic-gradient(from -64deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-l-hot) 48%,transparent) 22deg,color-mix(in srgb,var(--tw-l-hot) 48%,transparent) 106deg,transparent 128deg,transparent 360deg),
+    /* 5 外扇：±85°（整扇 170°），最外那层，纯光源本色、最淡 */
+    conic-gradient(from -85deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-light) 42%,transparent) 18deg,color-mix(in srgb,var(--tw-light) 42%,transparent) 152deg,transparent 170deg,transparent 360deg),
     linear-gradient(0deg,var(--tw-veil),var(--tw-veil));
 }
 html[data-dsh-typewriter="paper"]{
@@ -133,9 +133,9 @@ html[data-dsh-typewriter="paper"] [data-composer-card]{
   --tw-surface:
     radial-gradient(68px 28px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-l-white) 90%,transparent) 0%,color-mix(in srgb,var(--tw-l-hot) 44%,transparent) 55%,transparent 100%),
     radial-gradient(140px 66px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-l-white) 44%,transparent) 0%,color-mix(in srgb,var(--tw-l-hot) 24%,transparent) 50%,transparent 100%),
-    conic-gradient(from -45deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-l-white) 48%,transparent) 26deg,color-mix(in srgb,var(--tw-l-white) 48%,transparent) 64deg,transparent 90deg,transparent 360deg),
-    conic-gradient(from -60deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-l-hot) 40%,transparent) 24deg,color-mix(in srgb,var(--tw-l-hot) 40%,transparent) 96deg,transparent 120deg,transparent 360deg),
-    conic-gradient(from -75deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-light) 36%,transparent) 18deg,color-mix(in srgb,var(--tw-light) 36%,transparent) 132deg,transparent 150deg,transparent 360deg),
+    conic-gradient(from -42deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-l-white) 48%,transparent) 24deg,color-mix(in srgb,var(--tw-l-white) 48%,transparent) 60deg,transparent 84deg,transparent 360deg),
+    conic-gradient(from -64deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-l-hot) 40%,transparent) 22deg,color-mix(in srgb,var(--tw-l-hot) 40%,transparent) 106deg,transparent 128deg,transparent 360deg),
+    conic-gradient(from -85deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-light) 36%,transparent) 18deg,color-mix(in srgb,var(--tw-light) 36%,transparent) 152deg,transparent 170deg,transparent 360deg),
     linear-gradient(0deg,var(--tw-veil),var(--tw-veil));
 }
 html[data-dsh-typewriter]{

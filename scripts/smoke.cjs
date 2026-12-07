@@ -290,16 +290,16 @@ assert(!css.includes('data-dsh-tw-hint'), 'no self-typing hint rules left in the
 assert(!css.includes('dsh-tw-blink'), 'no block-caret blink left in the stylesheet')
 assert(css.includes('prefers-reduced-motion'), 'reduced-motion fallback present')
 // 光是一把三角光扇：两档都要有 ±55° 的 conic，且不能再退回整块半圆
-assert((css.match(/conic-gradient\(from -75deg at var\(--tw-lx\) 100%/g) || []).length === 2,
+assert((css.match(/conic-gradient\(from -85deg at var\(--tw-lx\) 100%/g) || []).length === 2,
   'both modes draw the triangular fan')
 assert(!/radial-gradient\(65% 150%/.test(css), 'the old semicircular pool is gone')
-assert((css.match(/132deg,transparent 150deg/g) || []).length === 2,
-  'both fans open to 150 degrees (±75°)')
+assert((css.match(/152deg,transparent 170deg/g) || []).length === 2,
+  'both fans open to 170 degrees (±85°)')
 // 中心要白、外围要淡：三层同顶点的锥形缺一层就退化成一片均匀的黄
-assert((css.match(/conic-gradient\(from -45deg at var\(--tw-lx\) 100%/g) || []).length === 2,
-  'both modes draw the white core cone (±45°)')
-assert((css.match(/conic-gradient\(from -60deg at var\(--tw-lx\) 100%/g) || []).length === 2,
-  'both modes draw the hot transition cone (±60°)')
+assert((css.match(/conic-gradient\(from -42deg at var\(--tw-lx\) 100%/g) || []).length === 2,
+  'both modes draw the white core cone (±42°)')
+assert((css.match(/conic-gradient\(from -64deg at var\(--tw-lx\) 100%/g) || []).length === 2,
+  'both modes draw the hot transition cone (±64°)')
 // 光标左右移动也要出声：移动检测 + 节流必须都在
 assert(source.includes('moved >= 0.8') && source.includes('const tick = ()'),
   'caret moves retrigger the click through the throttled tick()')

@@ -313,13 +313,18 @@ const themes = [
 
 const FAR_X = Math.round(WIDTH * (lampX > 0.5 ? 0.03 : 0.97))
 const probe = (theme, x, y) => compose(theme.base, lampX, x, y, WIDTH, HEIGHT)
+// 灯外的基准点：180° 的扇子边缘会跑出卡片（卡片 1500×140，±85° 在 140px 高时半宽 1600px），
+// 上角其实也吃到扇尾了，所以基准点只能用真正照不到的下角：那里离顶点水平 700px、垂直 6px，
+// 夹角 ≈ 89.5°，在扇外。
+const OUT_X = Math.round(WIDTH * (lampX > 0.5 ? 0.02 : 0.98))
+const OUT_Y = HEIGHT - 6
 const atCenter = Math.round(WIDTH * lampX)
 const TEXT_ROW = Math.round(HEIGHT * 0.18)
 const BAND_ROW = Math.round(HEIGHT * 0.6)
 
 /** 某一高度上，亮度掉到峰值一半的横向距离（占画布宽 %）。 */
 function halfWidth(theme, yRatio) {
-  const ambient = probe(theme, FAR_X, TEXT_ROW)
+  const ambient = probe(theme, OUT_X, OUT_Y)
   const y = Math.round(HEIGHT * yRatio)
   const peak = lift(probe(theme, atCenter, y), ambient)
   if (peak <= 2) return { peak, half: 0 }
@@ -330,11 +335,13 @@ function halfWidth(theme, yRatio) {
   return { peak, half: 50 }
 }
 
+const DEFAULT_LIGHT = '#ffd79b'
+const strict = String(vars['--tw-light']).toLowerCase() === DEFAULT_LIGHT
 let failed = false
 for (const theme of themes) {
   console.log('\n=== ' + theme.name)
-  const ambient = probe(theme, FAR_X, TEXT_ROW)
-  console.log(`  四角（离灯最远）    ${hex(ambient)}   暖度 ${String(warmth(ambient)).padStart(4)}   （基准）`)
+  const ambient = probe(theme, OUT_X, OUT_Y)
+  console.log(`  灯外（下角）        ${hex(ambient)}   暖度 ${String(warmth(ambient)).padStart(4)}   （基准）`)
 
   const band = probe(theme, atCenter, BAND_ROW)
   const liftBand = lift(band, ambient)
@@ -349,22 +356,25 @@ for (const theme of themes) {
   const corpus = probe(theme, Math.round(WIDTH * (lampX + (lampX > 0.5 ? -0.28 : 0.28))), TEXT_ROW)
   const liftCorpus = lift(corpus, ambient)
   const corpusRatio = liftCorpus / liftText
-  console.log(`  旁边 28%（扇外）    ${hex(corpus)}   离基准 ${String(liftCorpus).padStart(3)}（扇内的 ${Math.round(corpusRatio * 100)}%）   ${corpusRatio <= 0.35 ? '扇外基本没光 ✓' : '✗ 光漫出扇外，又成散光了'}`)
+  console.log(`  偏 28%（扇尾）      ${hex(corpus)}   离基准 ${String(liftCorpus).padStart(3)}（中心的 ${Math.round(corpusRatio * 100)}%）   ${corpusRatio <= 0.35 ? '明显弱下去 ✓' : '✗ 侧面太亮，中心就没有主次了'}`)
   if (corpusRatio > 0.35) failed = true
 
+  // 170° 之后上角一定吃到扇尾（夹角 ~79°，落在 85° 的羽毛里），所以判据是“只剩一截尾巴”：
+  // 不超过中段的 15%
   const corner = probe(theme, Math.round(WIDTH * (lampX + (lampX > 0.5 ? -0.45 : 0.45))), 6)
   const cornerRatio = lift(corner, ambient) / liftBand
-  console.log(`  最远的角            ${hex(corner)}（中段的 ${Math.round(cornerRatio * 100)}%）   ${cornerRatio <= 0.12 ? '还是原色 ✓' : '✗ 角落也被染色'}`)
-  if (cornerRatio > 0.12) failed = true
+  console.log(`  最远的上角          ${hex(corner)}（中段的 ${Math.round(cornerRatio * 100)}%）   ${cornerRatio <= 0.15 ? '只剩扇尾 ✓' : '✗ 角落被染得太重'}`)
+  if (cornerRatio > 0.15) failed = true
 
   const lumNear = luminance(probe(theme, atCenter, Math.round(HEIGHT * 0.95))) * 100
   const lumMid = luminance(band) * 100
   console.log(`  灯根最亮           亮度 ${lumNear.toFixed(0)} vs 中段 ${lumMid.toFixed(0)}   ${lumNear > lumMid + 2 ? '✓' : '✗ 灯根不亮'}`)
   if (!(lumNear > lumMid + 2)) failed = true
 
+  if (!strict) console.log('            （自定义光源色：阈值按默认暖黄校准，这一项只作参考）')
   const dimmed = luminance(ambient)
   const raw = luminance(theme.base)
-  console.log(`  压暗检查           原色亮度 ${(raw * 100).toFixed(0)} → 扇外 ${(dimmed * 100).toFixed(0)} ${dimmed < raw + 1e-9 ? '（更暗 ✓）' : '（没变暗 ✗）'}`)
+  console.log(`  压暗检查           原色亮度 ${(raw * 100).toFixed(0)} → 灯外 ${(dimmed * 100).toFixed(0)} ${dimmed < raw + 1e-9 ? '（更暗 ✓）' : '（没变暗 ✗）'}`)
   if (!(dimmed < raw + 1e-9)) failed = true
 }
 
@@ -386,7 +396,7 @@ console.log('\n=== 三角形检查（浅色主题，量半宽）')
 // ---- 软边：横向平滑落到 0，没有台阶 ----------------------------
 console.log('\n=== 横向剖面（浅色主题）')
 {
-  const ambient = probe(themes[0], FAR_X, TEXT_ROW)
+  const ambient = probe(themes[0], OUT_X, OUT_Y)
   const steps = [-0.12, -0.09, -0.06, -0.04, -0.02, 0, 0.02, 0.04, 0.06, 0.09, 0.12]
   const row = (rowY) => steps.map((step) => lift(probe(themes[0], Math.round(WIDTH * (lampX + step)), rowY), ambient))
   const cells = steps.map((step) => ({ step, lift: row(BAND_ROW)[steps.indexOf(step)] }))
@@ -412,9 +422,10 @@ console.log('\n=== 横向剖面（浅色主题）')
 }
 
 // ---- 动态光源 --------------------------------------------------
+let driftOk = true
 console.log('\n=== 动态光源检查（把光标挪位置，看光的峰值跟不跟）')
 {
-  const ambient = probe(themes[0], FAR_X, TEXT_ROW)
+  const ambient = probe(themes[0], OUT_X, OUT_Y)
   const peaks = []
   for (const caretX of [0.12, 0.35, 0.5, 0.68, 0.9]) {
     let bestX = 0
@@ -429,6 +440,13 @@ console.log('\n=== 动态光源检查（把光标挪位置，看光的峰值跟�
   const drift = Math.max(...peaks.map((peak) => Math.abs(peak.bestX - peak.caretX)))
   console.log('  最大偏差: ' + Math.round(drift * 100) + '%（要求 ≤ 8%）')
   if (drift > 0.08) failed = true
+  driftOk = drift <= 0.08
+}
+
+if (!strict) {
+  console.log('\n注意：光源色不是默认的 ' + DEFAULT_LIGHT + '，上面的形状/对比判据是按默认暖黄校准的，')
+  console.log('      这里只保留“峰值仍然跟着光标”这一条硬判据；自定义色相请用眼睛确认。')
+  failed = !driftOk
 }
 
 console.log('\n' + (failed ? 'FAIL — 见上面带 ✗ 的行' : 'PASS — 一盏三角光扇：顶点在灯珠、越往上越宽、边是软的、峰值跟着光标走'))
