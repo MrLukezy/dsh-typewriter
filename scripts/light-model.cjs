@@ -384,21 +384,31 @@ console.log('\n=== 三角形检查（浅色主题，量半宽）')
 }
 
 // ---- 软边：横向平滑落到 0，没有台阶 ----------------------------
-console.log('\n=== 横向剖面（浅色主题，光扇中段 y=60%）')
+console.log('\n=== 横向剖面（浅色主题）')
 {
   const ambient = probe(themes[0], FAR_X, TEXT_ROW)
   const steps = [-0.12, -0.09, -0.06, -0.04, -0.02, 0, 0.02, 0.04, 0.06, 0.09, 0.12]
-  const cells = steps.map((step) => ({
-    step,
-    lift: lift(probe(themes[0], Math.round(WIDTH * (lampX + step)), BAND_ROW), ambient),
-  }))
-  console.log('  位置  ' + cells.map((cell) => (cell.step === 0 ? '光标' : (cell.step > 0 ? '+' : '') + Math.round(cell.step * 100) + '%').padStart(5)).join('  '))
-  console.log('  离基准 ' + cells.map((cell) => String(cell.lift).padStart(5)).join('  '))
+  const row = (rowY) => steps.map((step) => lift(probe(themes[0], Math.round(WIDTH * (lampX + step)), rowY), ambient))
+  const cells = steps.map((step) => ({ step, lift: row(BAND_ROW)[steps.indexOf(step)] }))
+  console.log('  位置    ' + cells.map((cell) => (cell.step === 0 ? '光标' : (cell.step > 0 ? '+' : '') + Math.round(cell.step * 100) + '%').padStart(5)).join('  '))
+  console.log('  中段 y60% ' + cells.map((cell) => String(cell.lift).padStart(5)).join('  '))
+  const upper = row(TEXT_ROW)
+  console.log('  正文 y18% ' + upper.map((value) => String(value).padStart(5)).join('  '))
+  const stepsAcross = cells.map((cell) => cell.lift)
+  const upperSteps = upper
+  const worst = [stepsAcross, upperSteps].map((line) => {
+    const left = line.slice(0, 6).reverse()
+    const right = line.slice(5)
+    const jump = (list) => Math.max(...list.slice(1).map((value, index) => Math.abs(value - list[index])))
+    return Math.max(jump(left), jump(right))
+  })
   const left = cells.filter((cell) => cell.step <= 0).map((cell) => cell.lift).reverse()
   const right = cells.filter((cell) => cell.step >= 0).map((cell) => cell.lift)
-  const smooth = (row) => row.every((value, index) => index === 0 || value <= row[index - 1] + 1)
-  console.log('  平滑落到 0: ' + (smooth(left) && smooth(right) ? '✓' : '✗ 有台阶（硬边）'))
+  const smooth = (list) => list.every((value, index) => index === 0 || value <= list[index - 1] + 1)
+  const maxJump = Math.max(...worst)
+  console.log('  平滑落到 0: ' + (smooth(left) && smooth(right) ? '✓' : '✗ 有回跳') + `   最大单步落差 ${maxJump}（≤ 40 才不会看出台阶）`)
   if (!(smooth(left) && smooth(right))) failed = true
+  if (maxJump > 40) { console.log('  ✗ 白扇和热扇之间有台阶，羽毛还要加宽'); failed = true }
 }
 
 // ---- 动态光源 --------------------------------------------------

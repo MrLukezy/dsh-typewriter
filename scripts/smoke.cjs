@@ -295,6 +295,11 @@ assert((css.match(/conic-gradient\(from -75deg at var\(--tw-lx\) 100%/g) || []).
 assert(!/radial-gradient\(65% 150%/.test(css), 'the old semicircular pool is gone')
 assert((css.match(/132deg,transparent 150deg/g) || []).length === 2,
   'both fans open to 150 degrees (±75°)')
+// 中心要白、外围要淡：三层同顶点的锥形缺一层就退化成一片均匀的黄
+assert((css.match(/conic-gradient\(from -45deg at var\(--tw-lx\) 100%/g) || []).length === 2,
+  'both modes draw the white core cone (±45°)')
+assert((css.match(/conic-gradient\(from -60deg at var\(--tw-lx\) 100%/g) || []).length === 2,
+  'both modes draw the hot transition cone (±60°)')
 // 光标左右移动也要出声：移动检测 + 节流必须都在
 assert(source.includes('moved >= 0.8') && source.includes('const tick = ()'),
   'caret moves retrigger the click through the throttled tick()')
@@ -305,7 +310,9 @@ assert(source.includes('if (snapshot.sound) clack()'),
 
 // ---- 颜色配置：光源 / 背景 / 字体 ----
 assert(/--tw-light:#[0-9a-f]{6}/i.test(lampVarBlock), 'lamp mode declares a default light colour')
-assert(/--tw-light:#[0-9a-f]{6}/i.test(/html\[data-dsh-typewriter="paper"\]\{([\s\S]*?)\n\}/.exec(css)[1]),
+const paperVarsMatch = /html\[data-dsh-typewriter="paper"\]\{([\s\S]*?)\n\}/.exec(css)
+assert(paperVarsMatch !== null, 'paper mode still has its own token block')
+assert(/--tw-light:#[0-9a-f]{6}/i.test(paperVarsMatch[1]),
   'paper mode declares a default light colour')
 assert(!lampVarBlock.includes('--tw-l-'),
   'derived light colours must be computed on the card, not on html (same var() trap)')

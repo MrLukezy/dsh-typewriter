@@ -89,29 +89,38 @@ html[data-dsh-typewriter="lamp"]{
  *
  * 形态照参考图：一盏小灯夹在边缘，光从灯珠往上张开成一把扇子 —— 三角形，不是半圆，
  * 也不是一整片糊开的光晕；边是软的，扇外回到原色，灯根最亮。
- *   1 灯珠：贴底边的发光面，最亮最小（近白，所以灯根亮度最高）
- *   2 灯根热斑：灯珠上那一小团，撑住“灯根最亮”
- *   3 三角光扇：conic-gradient 从灯珠往上张开到 ±75°（整扇 150°），两侧 18° 羽毛 ——
- *              顶点在下、越往上越宽，是三角形；羽毛够宽，所以边是软的，不是半圆也不是硬边
- *   4 压暗：整块薄薄一层，垫在灯光下面（四角靠它沉回原色）
+ * 六层，从上到下：
+ *   1 灯珠：贴底边的过曝发光面，最亮最小
+ *   2 灯根白斑：灯珠正上方那一团过曝（圆的，但很小，只当灯的眩光）
+ *   3 白芯扇 ±45°  —— “中心白”就是它
+ *   4 热扇   ±60°  —— 把白接到暖，避免交界硬边
+ *   5 外扇   ±75°  —— 整把扇子 150°，决定三角形有多宽
+ *   6 压暗：整块薄薄一层，垫在灯光下面（四角靠它沉回原色）
+ * 3/4/5 共顶点，所以“中心白 → 外围暖 → 再往外淡出”是角度上的渐变，形状始终是三角；
+ * 白芯不能用圆做：圆的底边比扇子宽，三角形会塌成一片
+ * （踩过一次：32% 宽的白芯把 y=85% 处的半宽从 3.8% 撑到 20.6%，宽高比例掉到 0.9×）。
  * 纵向固定 100%（卡片底边），只做左右移动，不做上下位移。
- * 灯珠在最上，永不被压暗；热点接着它，所以“灯根最亮”这件事一直成立。
+ * 灯珠在最上，永不被压暗；白斑接着它，所以“灯根最亮”这件事一直成立。
  */
 html[data-dsh-typewriter="lamp"] [data-composer-card]{
-  /* 由光源色派生：灯珠最白，往外逐渐回到光源本色 */
+  /* 由光源色派生：灯芯近白 → 热 → 光源本色，越往外越暖 */
   --tw-l-white:color-mix(in srgb,var(--tw-light) 14%,#ffffff);
   --tw-l-hot:color-mix(in srgb,var(--tw-light) 62%,#ffffff);
   --tw-surface:
-    /* 1 灯珠：贴底边的近白发光面，最小最亮 */
-    radial-gradient(64px 28px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-l-white) 95%,transparent) 0%,color-mix(in srgb,var(--tw-l-hot) 45%,transparent) 55%,transparent 100%),
-    /* 2 灯根热斑：贴着灯珠的一小团，别做成半圆 */
-    radial-gradient(120px 60px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-light) 44%,transparent) 0%,color-mix(in srgb,var(--tw-light) 26%,transparent) 50%,transparent 100%),
-    /* 3 三角光扇：顶点在灯珠，往上张开到 ±75°（整扇 150°），两侧 18° 羽毛（软边，不是硬切） */
-    conic-gradient(from -75deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-light) 54%,transparent) 18deg,color-mix(in srgb,var(--tw-light) 54%,transparent) 132deg,transparent 150deg,transparent 360deg),
+    /* 1 灯珠：贴底边的过曝发光面 */
+    radial-gradient(72px 30px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-l-white) 96%,transparent) 0%,color-mix(in srgb,var(--tw-l-hot) 50%,transparent) 55%,transparent 100%),
+    /* 2 灯根白斑：灯珠正上方那一团过曝，压住“灯根最亮” */
+    radial-gradient(150px 70px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-l-white) 52%,transparent) 0%,color-mix(in srgb,var(--tw-l-hot) 28%,transparent) 50%,transparent 100%),
+    /* 3 白芯扇：±45°，锥心那一竖条近白 —— “中心白”就是它 */
+    conic-gradient(from -45deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-l-white) 58%,transparent) 26deg,color-mix(in srgb,var(--tw-l-white) 58%,transparent) 64deg,transparent 90deg,transparent 360deg),
+    /* 4 热扇：±60°，白芯外面那圈过渡，暖白 */
+    conic-gradient(from -60deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-l-hot) 48%,transparent) 24deg,color-mix(in srgb,var(--tw-l-hot) 48%,transparent) 96deg,transparent 120deg,transparent 360deg),
+    /* 5 外扇：±75°（整扇 150°），最外那层，纯光源本色、最淡 */
+    conic-gradient(from -75deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-light) 42%,transparent) 18deg,color-mix(in srgb,var(--tw-light) 42%,transparent) 132deg,transparent 150deg,transparent 360deg),
     linear-gradient(0deg,var(--tw-veil),var(--tw-veil));
 }
 html[data-dsh-typewriter="paper"]{
-  /* 柔白那档：同一把光扇，只是更白、几乎不压暗。 */
+  /* 柔白那档：同样三层锥形，只是更白、压暗更浅。 */
   --tw-lx:42%;
   --tw-light:#fff3d8;
   --tw-veil:rgba(22,18,10,.15);
@@ -122,9 +131,11 @@ html[data-dsh-typewriter="paper"] [data-composer-card]{
   --tw-l-white:color-mix(in srgb,var(--tw-light) 10%,#ffffff);
   --tw-l-hot:color-mix(in srgb,var(--tw-light) 52%,#ffffff);
   --tw-surface:
-    radial-gradient(60px 26px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-l-white) 88%,transparent) 0%,color-mix(in srgb,var(--tw-l-hot) 38%,transparent) 55%,transparent 100%),
-    radial-gradient(110px 56px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-light) 35%,transparent) 0%,color-mix(in srgb,var(--tw-light) 20%,transparent) 50%,transparent 100%),
-    conic-gradient(from -75deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-light) 42%,transparent) 18deg,color-mix(in srgb,var(--tw-light) 42%,transparent) 132deg,transparent 150deg,transparent 360deg),
+    radial-gradient(68px 28px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-l-white) 90%,transparent) 0%,color-mix(in srgb,var(--tw-l-hot) 44%,transparent) 55%,transparent 100%),
+    radial-gradient(140px 66px at var(--tw-lx) 100%,color-mix(in srgb,var(--tw-l-white) 44%,transparent) 0%,color-mix(in srgb,var(--tw-l-hot) 24%,transparent) 50%,transparent 100%),
+    conic-gradient(from -45deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-l-white) 48%,transparent) 26deg,color-mix(in srgb,var(--tw-l-white) 48%,transparent) 64deg,transparent 90deg,transparent 360deg),
+    conic-gradient(from -60deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-l-hot) 40%,transparent) 24deg,color-mix(in srgb,var(--tw-l-hot) 40%,transparent) 96deg,transparent 120deg,transparent 360deg),
+    conic-gradient(from -75deg at var(--tw-lx) 100%,transparent 0deg,color-mix(in srgb,var(--tw-light) 36%,transparent) 18deg,color-mix(in srgb,var(--tw-light) 36%,transparent) 132deg,transparent 150deg,transparent 360deg),
     linear-gradient(0deg,var(--tw-veil),var(--tw-veil));
 }
 html[data-dsh-typewriter]{
